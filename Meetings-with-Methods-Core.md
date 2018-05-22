@@ -51,9 +51,9 @@ Preferably, checks should be performed using the scripts available w/ MethodsCor
 *** For the most part, MethodsCore doesn't have the same issues as FSL bet scull stripping, and largely the segmentation toolbox works quite well.
 
 ## Scripts to create
-* **Get New Scan**: Bennet has finished the script, but as it stands it requests a password (which Bennet has). Bennet will talk to MRI lab to determine if he can add code to circumvent this problem.
+* **Get New Scan**: Bennet has **finished the script**, but as it still requests a password (which Bennet has). Bennet will talk to MRI lab to determine if he can add code to circumvent this problem.
 ** For the SSH keys, there should be a way to run the rsync command that will not prompt the password -- which will require moding the _$from_dor$(ssh $server..._ and _$rsync -av fmriuser@$server sections of the script_ .
-* **work_dir script**: Should be fully functional.
+* **work_dir script**: Should be fully functional **[completed]**.
 * **Meeting set with Kristin on June 5th to see her script for confirm files exists and appropriate information is where we think it should be**
 * **E-Prime edat file script**: The long format is feasible to create and use in MethodsCore. There will be a column for each way you want to model (anticipation, cue, feedback, etc), then for each there will onsets times in a column. We just have to provide the script which onsets to use (e.g., anticipation or cue).
 ** Since the text file created contains the same information as the edat file, but it is difficult to read -- as it is in an XML hierarchical format. 
@@ -61,13 +61,9 @@ Preferably, checks should be performed using the scripts available w/ MethodsCor
 *** Can have as many headers you want, just need a # in front of them. For for a header row, at the beginning of the first column we'd need to add a # (not needed in each column).
 *** The script to convert this information and compile it for all participants should be pretty straight forward.
 > To help facilitate the process for the edat script: _Provide Mike A. w/ some edat output and test files for a couple of subjects, include a description of the task.
-*** [NOTE] The columns i edat files shouldn't be changing _unless_ versions of E-Prime cor the tasks have changed. For the earlier participants, will want to compare E-Prime 2 vs E-Prime 3. [Remember] to subtract the scanner prep time for every subject 
+*** [NOTE] The columns i edat files shouldn't be changing _unless_ versions of E-Prime cor the tasks have changed. For the earlier participants, will want to compare E-Prime 2 vs E-Prime 3. [Remember] to subtract the scanner prep time for every subject **[Script completion ETA depends on when information is provided. Shouldn't take too long to create]**
 
 
 ***
-
 ***
 
-
-
-***
