@@ -18,6 +18,9 @@ The files we want to confirm exist will depend on where we want to start from...
 * We can start from the physioprocessed data (e.g., prun_02.nii), or the non physioprocessed data (e.g., run_01.nii). Bennet & Mike said the physioprocessed data should be fine. But we should still check whether **warm-up volumes are included or not included in the run & physio data files**. As this will affect processing steps.
 > Nonetheless, generally want to confirm that P19456.7, (physio data:*_ECG.dat, *_resp.dat, *_trigECG.dat, *_TrigResp.dat), run_01.nii and prun_01.nii exist. Can recreate data from e.g. P19456.7 and physio data files.
 
+
+***
+
 # **Tuesday, May 22, 2018**
 Met with Bennet & Mike to discuss aspect related to quality checks using MethodsCore and bash scripts, and Python/R script for converting EPRIME edat files --> csv --> one main file and it's use in MethodsCore Second Level Analysis. First 
 ## Quality Checks
