@@ -21,6 +21,9 @@ The files we want to confirm exist will depend on where we want to start from...
 
 ***
 
+***
+
+
 # **Tuesday, May 22, 2018**
 Met with Bennet & Mike to discuss aspect related to quality checks using MethodsCore and bash scripts, and Python/R script for converting EPRIME edat files --> csv --> one main file and it's use in MethodsCore Second Level Analysis. First 
 ## Quality Checks
@@ -30,7 +33,41 @@ What do MethodsCore grades mean in the output for the PreProcessing scripting?
 > It was recommended that they are largely not referenced/used, as other quality check steps are preferred.
 Preferably, checks should be performed using the scripts available w/ MethodsCore. 
 * **CheckReg**: will check the alignment of the functional onto the structural. By using the viewer, can use the cursor to confirm that the there are no differences between the two windows at the crosshairs. Differences will indicate poor alignment of the structural and functional images
+** Papaya (the online tool for coregistration checks) is currently underdevelopment and the completion date is unknown. There is room to utilize it during this testing phase, and work together to improve it prior to it's roll out. 
+*** In order to use the tool, need to make sure that the structural and functional images are in the same space.
+*** For Papaya to work, images have to symbolically links in the same folder that papaya is. Then one can run the script that overlays functional of the structural. 
+*** Alternatively, since the script script to place structural and functional can be run at the command line, can also overlap functional over structural using FSLVIEW and modify the overlay's color. Making it easier to identify egregious errors. But FSLVIEW is slower than papaya.
+*CheckWarp: Checks how well structural get aligned onto the template/MNI space. 
+* **Motion**: The MotionSummary script produces a summary file. This file includes mean and max, per subject/run (depending on assignment in script) in a single CSV file. By setting a maximum %%mm threshold, can exclude and/or censor frames -- these values will depend on the FD value assigned in the script. 
+**For runs/participants will have to consider how many frames were censored and % of data remaining, to evaluate whether participant should be retained/excluded in subsequent analyses. 
+**There is also an FD outliers file, can use as extra regressor in the first level modeling, to remove any effects uniquely attributable to those bad time-points/frames. 
+**[If interested] can also view motion for each run by opening the **prun_01.nii** or **run_01.nii** using fslview command in the VNC viewer. Once open, the reel button along banner will activate the run mini-movie that will loop and show movement from time-to-time.
+> Mike mentioned mainly run the motion summary, checkreg and checkwarp, as their large N's (>400) reduces the other noise. But others check...
+* **Intensity Change**: By running _function check frame_, similar to motion summary, it checks the intensity of the image at every time point and how it changes (intensity effects). In most cases, intensity spikes are related to motion.
+* **ROI Checks**: Some areas like the orbital frontal & inferior temporal regions suffer loss in the skull stripping process (particularly in the orbitalfrontal sinus regions). In light of this, it's important to consider the coverage of the ROI's in interest. This can be done in multiple ways, but the method Dr. Hyde's lab uses a % threshold of coverage to decide excluding/including participants. 
+** After normalization, can create ROI's and measure the $ of voxels above a low-signal threshold -- which is an estimate of what you think the minimal brain signal is. SPM takes the mean across the entire image, if something is less than 80%%, it considers it not brain... which may be too strict (these intensities will change per subject). 
+** At the first level, SPM generates a brain mask based on the set threshold, so for this metric, one can look at the # of voxels in the brain mask and the ROI--informing % of voxels in the brain.
+*** For these ROI assessments, it's important to incorporate it into the initial review of the data. After scull/before scull stripping, determine whether there is too much (taking away brain) or too little (leaving in eyes) skull-stripping occuring
+*** For the most part, MethodsCore doesn't have the same issues as FSL bet scull stripping, and largely the segmentation toolbox works quite well.
+
+## Scripts to create
+* **Get New Scan**: Bennet has finished the script, but as it stands it requests a password (which Bennet has). Bennet will talk to MRI lab to determine if he can add code to circumvent this problem.
+** For the SSH keys, there should be a way to run the rsync command that will not prompt the password -- which will require moding the _$from_dor$(ssh $server..._ and _$rsync -av fmriuser@$server sections of the script_ .
+* **work_dir script**: Should be fully functional.
+* **Meeting set with Kristin on June 5th to see her script for confirm files exists and appropriate information is where we think it should be**
+* **E-Prime edat file script**: The long format is feasible to create and use in MethodsCore. There will be a column for each way you want to model (anticipation, cue, feedback, etc), then for each there will onsets times in a column. We just have to provide the script which onsets to use (e.g., anticipation or cue).
+** Since the text file created contains the same information as the edat file, but it is difficult to read -- as it is in an XML hierarchical format. 
+** Python & R has methods to convert E-Prime edat files to CSV, which then can be put into a master CSV file with the appropriate columns.
+*** Can have as many headers you want, just need a # in front of them. For for a header row, at the beginning of the first column we'd need to add a # (not needed in each column).
+*** The script to convert this information and compile it for all participants should be pretty straight forward.
+> To help facilitate the process for the edat script: _Provide Mike A. w/ some edat output and test files for a couple of subjects, include a description of the task.
+*** [NOTE] The columns i edat files shouldn't be changing _unless_ versions of E-Prime cor the tasks have changed. For the earlier participants, will want to compare E-Prime 2 vs E-Prime 3. [Remember] to subtract the scanner prep time for every subject 
+
+
+***
+
+***
 
 
 
-
+***
