@@ -86,7 +86,20 @@ Preferably, checks should be performed using the scripts available w/ MethodsCor
 * *Censoring after/before a particular time is less used now. Due to temporal smoothness of the data and autocorrelation, people censored before and after. Generally this is no longer done, as it results in losing increased amounts of data points and exclusion of subjects.
 
 * **Output plot files** These will create files using original data which will be equivalent to a flex file provide by MRI lab
-* * We are still not sure what the differences is between the way MRI and SPM acquires these. It was recommended that the difference is the referenced slice. But still unsure if its a differences between framewise change vs absolute change? Mike A. will check and provide more ifnormation
- 
+* * We are still not sure what the differences is between the way MRI and SPM acquires these. It was recommended that the difference is the referenced slice. But still unsure if its a differences between framewise change vs absolute change? Mike A. will check and provide more information
+* **Output Censor file**: this file is formatted as a signle column of 1's and 0's, used for resting state processing 
+1. there are six columnbs based on translation and rotational movements. In the past, people have thresholded against mean or maximum threshold in rotations. Which is highly correlated to FD, as it is the combination of the two
+1. pre colums are from the data, the post columns are after assuming diff censored parts of the data. May not not serve a purpose
+1. superTresholdFD is the # would be thresholded
+1. scrubRatio, total thresholded
+
+* * If there are mulptiple runs, and it is set to one, it will have on line of output for each run. Otherwise it will have 1 for each subject and average the runs
+> if concerned about summary metrics of motion across subjects, run on the AVERAGE. If concerned about difference across runs, look at ACROSS runs
+
+script, which requires the 1 column (equal frame displacement threshold [ 0 = include; 1 = don't include, most likely)
+* * * will need to adjust restingstate_c.csv in the template based on purpose, task vs resting, etc.
+* * * indicate whether using SPM preprocessed data or mri lab. If SPM = 1, using the rp_run##.txt prealignment output from spm
+* * * The ex. restingstate_c.csv file is used to determine to exclude/not exclude, can also use the meanFD as covariate
+* * * If going to censor, use the FDoutliers.csv files that is produces in e.g., func/faces/run_01 folder.
 ***
 ***
