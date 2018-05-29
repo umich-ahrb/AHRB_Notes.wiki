@@ -68,14 +68,14 @@ Preferably, checks should be performed using the scripts available w/ MethodsCor
 ***
 # **Tuesday, May 29, 2018**
 ### First Level
-* E-Prime edat file
+*** E-Prime edat file**
 * * When extracting data for blocks, double check that your are readings things within the bounds of start/end. Make sure that blocks start/end on appropriate rows.
 
 ### Motion Summary Template
-* Methods Core MotionSummary script
+* **Methods Core MotionSummary script**
 ** With respect to LeverArm and FDLeverArm values in the template... these largely go unchanged. Power 2011 introduces the framewise displacement. They essentially convert rotations to some measurement of distance... they assume a 50mm sphere, then translate the degree of rotation based on the movement on the surface of a sphere. Then summarize all of those rotational movements into a single number
 
-* FDcriteria: 
+* **FDcriteria: **
 * * In resting state data, .2mm is really common due to the effects of movement on resting state.
 * * * Currently, resting state analysis use the tool 'AROMA' to denoise the data. Which largely removes most of the motion from the signal. Generally people use a cut off of .5mm
 * * Since task data generally has higher motion, we typically see higher cutoff FD values equal or greater than .5mm
@@ -84,6 +84,9 @@ Preferably, checks should be performed using the scripts available w/ MethodsCor
 * * * * generally, people just increase the motion parameter to reduce number of things censored due to respiration**
 * * * It's generally not common to censor task data, as it is less of a problem in a task conditions. Yes, it adds noise, so it will reduce the power to detect differences. However, unless motion is correlated with condition A & condition B, there is less of a concern with censoring moderate motion... it's only of concern when motion becomes large.
 * *Censoring after/before a particular time is less used now. Due to temporal smoothness of the data and autocorrelation, people censored before and after. Generally this is no longer done, as it results in losing increased amounts of data points and exclusion of subjects.
+
+* **Output plot files** These will create files using original data which will be equivalent to a flex file provide by MRI lab
+* * We are still not sure what the differences is between the way MRI and SPM acquires these. It was recommended that the difference is the referenced slice. But still unsure if its a differences between framewise change vs absolute change? Mike A. will check and provide more ifnormation
  
 ***
 ***
