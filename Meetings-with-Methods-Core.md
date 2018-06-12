@@ -103,3 +103,8 @@ script, which requires the 1 column (equal frame displacement threshold [ 0 = in
 * * * If going to censor, use the FDoutliers.csv files that is produces in e.g., func/faces/run_01 folder.
 ***
 ***
+
+# **Tuesday, June 5, 2018**
+Met with Bennet, Mike & Kristin from psychiatry to review quality check scripts established by Kristin and their lab to use on their data. Review applications that may be applicable to AHRB's dataset. 
+
+## 
