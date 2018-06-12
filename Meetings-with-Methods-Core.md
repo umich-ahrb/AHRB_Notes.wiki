@@ -107,4 +107,22 @@ script, which requires the 1 column (equal frame displacement threshold [ 0 = in
 # **Tuesday, June 5, 2018**
 Met with Bennet, Mike & Kristin from psychiatry to review quality check scripts established by Kristin and their lab to use on their data. Review applications that may be applicable to AHRB's dataset. 
 
-## 
+## Kristin:
+Has a QC script that checks data that is downloaded. But also checks for many other things 
+Does a word count for the files. It is just a count of the number of subject directories. 
+Has raw data subject folder, creates symlink. Raw data is untouched. 
+Does the QC as soon as it is transferred.
+They do the QC before they preprocess files 
+
+Data is downloaded, then…
+It is a 8 step process. Can be done each individually, or can be done all in one.
+1.	Writes a raw text reference path. It is using relative paths. This is to confirm raw paths. Sometimes things have to get appended. Because sometimes the overlay construction can come out bad, so the scanner tech may do another anatomy scan, so might end up with multiple anatomy file. At this step can select the official one. 
+2.	A check of number of slices, or number of volume. Bennet recommends, just have a warning if these numbers are incorrect. This script actually stops if something is not write. 
+3.	Creates plots of PDFs. Plots of movement. Eye ball if okay. It outputs the max and mins, and will tell you if it cross their movement threshold
+4.	FLS check. Checks the T1 overlay. Checks functional. But this is before anything has been done to it. This is just to make sure nothing is weird before you even preprocess
+5.	If you find a particular data (DTI Run 3), it gets deleted as a raw path.
+6.	Origin Reset step. This is done if the origin is not the center of the brain. It just calculates it and sets it. This messes up with registration. 
+7.	One subject might have multiple scan, so it becomes a matter of defining the symlink to include which information from which scan. It define that good paths, that would be need for the preprocessing stage. Sets up the preprocessing directory 
+8.	Slide note: Using the touch to indicate when a file was last modified. The touch creates a file to indicate what steps have been completed. Step 8 establishes symlink. 
+At each step it ask if you want to continue 
+9.	Step 9 actually kicks off the preprocessing stuff.
