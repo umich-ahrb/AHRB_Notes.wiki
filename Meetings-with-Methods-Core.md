@@ -126,3 +126,46 @@ It is a 8 step process. Can be done each individually, or can be done all in one
 8.	Slide note: Using the touch to indicate when a file was last modified. The touch creates a file to indicate what steps have been completed. Step 8 establishes symlink. 
 At each step it ask if you want to continue 
 9.	Step 9 actually kicks off the preprocessing stuff.
+
+# **Tuesday, June 12th, 2018**
+Discussed next steps for using edat files and troubleshooting poor functional files for task data
+
+## Adding Personnel
+* Previously Bennet sent email re: users for ahrb-data group. Wondering if the following were added:
+* * Requested to add: Christine Wagner | chriswag | chriswag@umich.edu & Caroline Scheuing | cesc | cesc@umich.edu
+* * * > Users have not been added yet
+
+## edat Script follow-up
+* There is no way to read edat programmatically, but each edat comes with a txt file. The R packages/python read the .txt/edat file. There is a way to go into the GUI to export the edat in CSV. Since unable to easily combined, recommended to send mail to support staff at e-prime, ‘Is there a program that can run convert the edat to csv, that way we can do it quickly/easily for a large # of subjects. They may have it. They may not. So they can point to the appropriate section.
+* Then can use awk to delete certain columns, then subtract the prep time data. 
+* If can use CSV, creating script will be easy. Before starting, make sure all necessary columns are known 
+* * Send edat + .txt file for some subject + what columns to keep/which NOT to keep.
+**  Mike can look into doing it in R. Send to NII help.
+**  Pick one from beginning and end, to confirm no significant changes occurred in e-prime.
+**  Programmatically check e-prime header rows, to make sure they’re all the same… sometimes extra column of data is inserted, throwing the others off by one.
+
+> During week following meeting, Josh Hatfield learning how to merge the edat files and export as a SINGLE .csv file
+
+## Sent preprint paper re: physio motion filter by Fair et al., pertaining to correcting respiratory artifacts in MRI head motion estimates
+* Authors discussed how in multi-band data respiratory artifacts are an issue, which can cause an unnecessary number of ‘exclusions’. Their filter is supposed to significantly clean this data for those artifacts
+* * Mike suggested it sounds like they’re doing something similar to filtering motion estimates themselves, to remove that frequency from the data. 
+* * * Does it get applied to the data before it is converted to the image or not? Some claim the better success occurs in physio correction in k-space, before it is converted to the image. Done at the magnetic response, than the geometric image.
+* * * Since multi-band is regular EPI, can potentially use the code. 
+* * * Potentially look for code or inquire about its availability. 
+
+## Follow-up on pre-processing based on Kristin's talk: 
+* Kristin ran her motion script prior to preprocessing. Should we do the same? Will methodscore motionsummary be adequate?
+* * **Don’t exclude prior** to preprocessing – do the exclusion afterwards. This will avoid complicated selection logic. Will keep the pipeline simple and the decision criteria applied independently. 
+
+## Renaming work_dirs for missing data
+>Change the folder name – don’t need to bother change the file names within it. 
+
+## Image quality: run files
+1. **Minor ghosting** – the ghosting doesn’t appear to overlap, but can it? – _every image will have it to some degree. What we have is minimal -- not an issue_
+2. **Signal drop-out** – _Can talk to Scot & Kirsanne about signal dropout. _
+3. **Odd PFC loss** – Odd lost signal that are uneven. _Can at times be related to issues of air/csf differences_
+4. **Bad brain shape **– is of reconstruction? _Check structural – since structural is okay. Talk to Scot or Krisanne about FM correction script or have it done. _
+> Krisanne is currently running fieldmap correction script on runs
+5. **Odd flare—what’s excessive?**_ A portion of flares can be fixed by iterative reconstruction. But some can be due to the distortion between the face and code direction along the Y-axis – which can be partially helped with fieldmap correction._
+> Fieldmap corrections being applied. Iterative reconstruction is not possible on multi-band data
+i.	Can data have the fieldmap corrections applied? Or we can get the script to do it (SPM script): Krisanne said she could share the package for fieldmap correcting
