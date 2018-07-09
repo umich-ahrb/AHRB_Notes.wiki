@@ -169,3 +169,32 @@ Discussed next steps for using edat files and troubleshooting poor functional fi
 5. **Odd flare—what’s excessive?**_ A portion of flares can be fixed by iterative reconstruction. But some can be due to the distortion between the face and code direction along the Y-axis – which can be partially helped with fieldmap correction._
 > Fieldmap corrections being applied. Iterative reconstruction is not possible on multi-band data
 i.	Can data have the fieldmap corrections applied? Or we can get the script to do it (SPM script): Krisanne said she could share the package for fieldmap correcting
+
+
+# **Tuesday, June 19, 2018**
+Things to do upon receiving corrected folders/files
+1. Check all run_##.nii files
+1. Conduct preprocessing
+1. check warping and coregistration
+1. Run motion summary script
+
+*Note: The dims at UM acquisition represent Dim1 = x-axis, Dim2 = y-axis, Dim 3 = z-axil, Dim4 = total volumes. pixdim1 - pixdim 3 = voxel 2.4 x 2.4 x 2.4, pixdim4 = TR> The UM lab collects axial
+
+### Motion
+Can elect to censor at first level or add motion parameters as regressors at group level. Many prefer not to censor at task. If the task is dependent on fast response correct/incorrect, if there are small number of trials and you censor those out, you may significantly reduce power.
+### Reviewing after first level script
+Mike suggested he rarely looks at the output at the first level, unless there are issues at the second level. At the second level, SPM creates a mask of the analysis, that only considers voxels that are non-zero. Even if a subject has a single voxel missing, it masks it out (to not have to adjust voxels).
+* If at the first level there is bad signal level with a participant, there could be an entire brain or brain region missing. If the mask at the second level looks okay, then you're probably okay. If there are big chunks missing, going back to the first level and reviewing particular subject masks is best... _these errors genereally occur due to bad co-registration (so can review check reg and check warp)_
+> Per Dr. Monk (**July 06, 2018**), this masking of voxels can be good or bad. Specifically, since the Amygdala has a tendency of signal dropout, if one participant has only 40% coverage on the amygdala, the final mask will only create a mask for those voxels in the lowest 40% subject. This reduces the amygdala coverage from the preferred 70-75% Dr. Monk likes to see. Dr. Monk's alternative preprocessing, prevents this from happening. But he said this can be good or bad... In **multiband, we should be getting smaller voxels**, so increased specificity. In other words, we should be getting more voxels for an ROI, but should see the 70% in the amygdala
+
+First level produces a residual image... but Mike rarely looks at these unless there's a problem in the second level. If a subject passes checks along the way, if the person results look weird, it could just be a weird person. Generally, look at first level results and cosntrast when doing subject specific analyses.
+
+### Methods core options:
+1. Can create mask for ROI and run it for that ROI (second level)
+1. Alternatively can run for whole brain, then open results in SPM and indicate whether you want to mask the results
+1. When bringing up results in SPM, can also do small volume correction, and give it multi-voxel correction in an ROI
+1. When opening in the group (second level) results, this is almost the same, but slightly different as you're averaging across masks. In methods core there is an extract script, by giving it an ROI and point it to second level, it extracts and gives you averages of an ROI. You can use these values to test in SPSS or R separately. 
+
+### Second Level
+At the second level, add the mean FD value (FD average across the subject) from the motion summary output and use it as a regressor.
+
