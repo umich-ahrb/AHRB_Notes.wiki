@@ -127,6 +127,10 @@ It is a 8 step process. Can be done each individually, or can be done all in one
 At each step it ask if you want to continue 
 9.	Step 9 actually kicks off the preprocessing stuff.
 
+
+***
+***
+
 # **Tuesday, June 12th, 2018**
 Discussed next steps for using edat files and troubleshooting poor functional files for task data
 
@@ -171,6 +175,9 @@ Discussed next steps for using edat files and troubleshooting poor functional fi
 i.	Can data have the fieldmap corrections applied? Or we can get the script to do it (SPM script): Krisanne said she could share the package for fieldmap correcting
 
 
+***
+***
+
 # **Tuesday, June 19, 2018**
 Things to do upon receiving corrected folders/files
 1. Check all run_##.nii files
@@ -198,3 +205,24 @@ First level produces a residual image... but Mike rarely looks at these unless t
 ### Second Level
 At the second level, add the mean FD value (FD average across the subject) from the motion summary output and use it as a regressor.
 
+
+
+***
+***
+
+# **Tuesday, June 12th, 2018**
+Review uprun files and methods core issues...
+
+## Issue with writing anatomical output in work_dir
+The preprocessing script uses the anatomical files symbolic links, but errors in the 'writing' stage. Error: no write permissions.
+Since we created symbolic links in work_dir that point to archive_dir, the files created by script use archive_dir write permissions, preventing writing files. 
+* Mike will take a look at how methodscore performs this... currently MethodsCore is copying it as  alink rather than a file, which is what it should be doing.
+* Since the write permissions were removed for test subjects in the archive_dir, the methods core overwrote the anat headers. If things are done properly, nothing should  be written to the original file..
+* * To get around it for now, in the work_dir, make the anatomy file as the original rather than symbolic links
+
+## Storage space
+* gzip p files, it'll save some space... not a lot, but a few GB's.
+
+## First level template
+If we want to do censoring, we would uncomment and point to the fdoutliers file, which is the output of the motion summary script. This censoring is at the first level, which is removing individual times points. Alternative to the second level which regresses the means.
+* IF CENSORING in TASK: use a more liberal FD threshold, e.g., .9. If censoring, change the motion threshold to .9 in the motionsummary script. At the second level do mean FD to include nuisance regressors.
