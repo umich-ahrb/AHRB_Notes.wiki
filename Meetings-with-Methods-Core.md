@@ -210,7 +210,7 @@ At the second level, add the mean FD value (FD average across the subject) from 
 ***
 ***
 
-# **Tuesday, June 12th, 2018**
+# **Tuesday, June 26th, 2018**
 Review uprun files and methods core issues...
 
 ## Issue with writing anatomical output in work_dir
@@ -226,3 +226,25 @@ Since we created symbolic links in work_dir that point to archive_dir, the files
 ## First level template
 If we want to do censoring, we would uncomment and point to the fdoutliers file, which is the output of the motion summary script. This censoring is at the first level, which is removing individual times points. Alternative to the second level which regresses the means.
 * IF CENSORING in TASK: use a more liberal FD threshold, e.g., .9. If censoring, change the motion threshold to .9 in the motionsummary script. At the second level do mean FD to include nuisance regressors.
+
+
+***
+***
+
+# **Tuesday, June 3rd, 2018**
+Additional columns in first level to contrast cue, aniticpation, probe and/or consumption
+
+## First Level set up
+To add additional column contrasts in methods core, would need to add additional value to condition, onset and duration columns. The script goes through the values sequentially. Allowing you to point to multiple columns.
+> example:
+> Condition [1 4 7]
+> Onset [2 5 8]
+> Duration [5 6 9]
+Using the above, the script will go through the conditions from column '1' using onset column '2' and duration column '5' from the behavioral data file. Thereafter, it'll proceed to use condition column '4', onset column '5', duration column '6', etc. 
+**Importantly**, the conditions need to be ordered sequentially. If condition column 1 has condition values 1-5, condition column 4 should have values 6 to _n_, and condition column 7 _n _to _n_. These conditions will be added to the conditions in the model, in the numbered order they are listed in the columns. If there are 1-12 conditions, you will have this 12 conditions items in the list and then 12 zero's in the contrast -- turning on and off for respective contrasts.
+
+### Contrast for Reward
+[Reward Hit - Reward Miss] - [Neutral Hit - Reward Miss] == in the contrast this will be, RH RM NH NM ~ 1 -1 -1 1
+
+### contrast for most robust signal, can contrast average over columns to give average outcome phase activation, which will be more response
+e.g. .2 .2 .2 .2 .2
