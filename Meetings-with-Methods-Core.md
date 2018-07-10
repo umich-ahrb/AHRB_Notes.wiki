@@ -231,7 +231,7 @@ If we want to do censoring, we would uncomment and point to the fdoutliers file,
 ***
 ***
 
-# **Tuesday, June 3rd, 2018**
+# **Tuesday, July 3rd, 2018**
 Additional columns in first level to contrast cue, aniticpation, probe and/or consumption
 
 ## First Level set up
@@ -248,3 +248,38 @@ Using the above, the script will go through the conditions from column '1' using
 
 ### contrast for most robust signal, can contrast average over columns to give average outcome phase activation, which will be more response
 e.g. .2 .2 .2 .2 .2
+
+
+***
+***
+
+# **Tuesday, July 10th, 2018**
+Reviewing file definition, use of parameters, coreg and checkwarp issues and second level.
+
+## File definitions Clarifications
+The subject folder contains a mean_uprun##.nii file and a uprun_##.nii file -- what is the difference?
+* The **mean_uprun_##.nii** is the average of the image of the run. Used in coregistration, it is averaraged over time, so the edge of the image and the structural show up a bit better in the function.
+
+## Motion Summary script Clarifications
+1. **rp_prun##.txt file**
+* All participants have a rp_prun_##.txt file which contains the six motion parameters. The participants that have a 
+rp_uprun_##.txt version, this is in error when the first preprocessing script realigned the images. The realignment 
+was not necessary since the realignment is performed by MRI lab during their preprocessing.
+1. What the values mean in the motion summary output CSV>
+> For the second level regressor, should be using the FD pre column values. The censor volumnes and scrub ration could be included in the first level script, usually for resting state. See Siegle 2014 paper, as no consensus for task data exists [https://www.ncbi.nlm.nih.gov/pubmed/23861343]. If planning to censor, change FDcriteria to .9. As most people's minimal quality criteria is at least 3 minutes
+
+## Normalization issues
+Subj ***433 had an issue with warping, which was also present in the MID run 01/run 02 run_##.nii and uprun files. Mike wasn't sure how/why the issue occurred. Not sure if it can be resolved
+Subj **3724 & ***3776 had some poor coregistration of functionals and structurals, where the MNI brain and anatomical normalized perfectly, but the run had activation/brain outside of the anatomical area.. the OFC extended downward, beyond where brain should be. Again, Mike was uncertain of the cause. Said would explore issue.
+
+## Second Level
+
+Second level is straightforward and as highlighted in the videos. 
+
+[Populating Template Second Level](http://youtu.be/KpPmwugQL8o?hd=1)
+[Description of Scan & Job Files](http://youtu.be/BRoU5Oc6IbE?hd=1)
+[How to perform T-tests](http://youtu.be/CU998Y-uBSg?hd=1)
+[Performing diff between multiple groups/means (ANOVA)](http://youtu.be/xiL0lzw-_48?hd=1)
+[Running Second Level Script](http://youtu.be/KpPmwugQL8o?hd=1)
+
+
