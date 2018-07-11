@@ -276,10 +276,10 @@ Subj **3724 & ***3776 had some poor coregistration of functionals and structural
 
 Second level is straightforward and as highlighted in the videos. 
 
-[Populating Template Second Level](http://youtu.be/KpPmwugQL8o?hd=1)
-[Description of Scan & Job Files](http://youtu.be/BRoU5Oc6IbE?hd=1)
-[How to perform T-tests](http://youtu.be/CU998Y-uBSg?hd=1)
-[Performing diff between multiple groups/means (ANOVA)](http://youtu.be/xiL0lzw-_48?hd=1)
-[Running Second Level Script](http://youtu.be/KpPmwugQL8o?hd=1)
+* [Populating Template Second Level](http://youtu.be/KpPmwugQL8o?hd=1)
+* [Description of Scan & Job Files](http://youtu.be/BRoU5Oc6IbE?hd=1)
+* [How to perform T-tests](http://youtu.be/CU998Y-uBSg?hd=1)
+* [Performing diff between multiple groups/means (ANOVA)](http://youtu.be/xiL0lzw-_48?hd=1)
+* [Running Second Level Script](http://youtu.be/KpPmwugQL8o?hd=1)
 
 
